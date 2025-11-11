@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Name — Professional Profile</title>
+  <style>
+    :root{--accent:#0b76ef;--bg:#f7f9fb;--card:#ffffff;--muted:#6b7280}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:var(--bg);color:#0f172a}
+    .wrap{max-width:980px;margin:36px auto;padding:24px}
+    header{display:flex;gap:20px;align-items:center}
+    .avatar{width:96px;height:96px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#0b9aff);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:28px}
+    h1{margin:0;font-size:28px}
+    .subtitle{color:var(--muted);margin-top:6px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:20px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(12,15,20,0.06)}
+    section h2{margin:0 0 12px 0;font-size:18px}
+    ul{padding-left:18px;margin:0}
+    .meta{color:var(--muted);font-size:13px}
+    .chat{display:flex;flex-direction:column;height:420px}
+    .messages{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+    .msg{max-width:85%;padding:10px;border-radius:10px;background:#eef2ff}
+    .msg.user{align-self:flex-end;background:#e6f7ff}
+    .chat-input{display:flex;gap:8px;border-top:1px solid #eef2f6;padding:10px}
+    input[type="text"]{flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef6}
+    button{background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+    .pill{display:inline-block;background:#f1f5f9;padding:6px 8px;border-radius:999px;font-size:13px;margin-right:8px;color:#0b1a2b}
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+    .small{font-size:13px;color:var(--muted)}
+    /* responsive */
+    @media (max-width:900px){.grid{grid-template-columns:1fr;}.chat{height:320px}}
+  </style>
+  <!-- FlexSearch CDN -->
+  <script src="https://unpkg.com/flexsearch@0.8.117/dist/flexsearch.bundle.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="avatar">SN</div>
+      <div>
+        <h1>Your Name — Strategy Consultant & GenAI Practitioner</h1>
+        <div class="subtitle">MBA (Strategy) • BTech (Mining Eng.) • GBS Consultant at Accenture • transitioning to GenAI roles</div>
+        <div style="margin-top:8px" class="small">
+          Based in India • Open to mid/senior GenAI / Data roles • Email: your.email@example.com • LinkedIn: linkedin.com/in/yourprofile
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <section class="card">
+          <h2>About Me</h2>
+          <p class="small">
+            Strategy consultant with deep experience in GBS, combining an MBA in Strategy and a B.Tech in Mining Engineering. 
+            Worked on AI-enabled transformation projects (RAG chatbots, BERT-based classifiers, location strategy, lending optimization). 
+            Strong interest in GenAI product and engineering roles; building practical systems that drive business outcomes.
+          </p>
+        </section>
+
+        <section class="card" style="margin-top:16px">
+          <h2>Experience</h2>
+          <ul>
+            <li><strong>Strategy Consultant — Accenture, GBS</strong> <span class="meta"> (Recent)</span>
+              <div class="small">Led organization design, operating model, and AI transformation programs. Delivered cost/efficiency business cases and implementation roadmaps.</div>
+            </li>
+            <li style="margin-top:8px"><strong>AI & Analytics Projects</strong>
+              <div class="small">Projects: AI-driven workforce segmentation (CPG), DistilBERT finetuning for telecom, anomaly detection for enterprise ops, lending optimization for a bank, digital transformation for pharma.</div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" style="margin-top:16px">
+          <h2>Skills</h2>
+          <div class="small">
+            <span class="pill">GenAI / RAG</span><span class="pill">NLP (BERT)</span><span class="pill">PyTorch / LightGBM</span>
+            <span class="pill">Data Strategy</span><span class="pill">Org Design</span><span class="pill">Product Strategy</span>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:16px">
+          <h2>Selected Projects & Outcomes</h2>
+          <ul class="small">
+            <li><strong>BERT-based email classifier:</strong> 92% accuracy on 20B+ sample dataset; preprocessing time reduced from 4 days to 8 hours.</li>
+            <li><strong>RAG legal chatbot:</strong> Built prototype data pipeline + retrieval for compliance FAQs (architecture + deck deliverable).</li>
+            <li><strong>Commodity / Trading model:</strong> Worked on structured gold prediction pipeline (feature engineering, modeling).</li>
+          </ul>
+        </section>
+
+        <section class="card" style="margin-top:16px">
+          <h2>Download / Contact</h2>
+          <div class="small">
+            <a href="#" download>Download CV (PDF)</a> • Email: <a href="mailto:your.email@example.com">your.email@example.com</a> • LinkedIn: <a href="#">linkedin.com/in/yourprofile</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar: Chatbot -->
+      <aside>
+        <div class="card chat">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <strong>Profile Assistant</strong><br><span class="small">Ask questions about this profile (skills, projects, experience).</span>
+            </div>
+            <div class="small">Local client-side bot</div>
+          </div>
+
+          <div id="messages" class="messages"></div>
+
+          <div class="chat-input">
+            <input id="q" type="text" placeholder="Ask: 'What are my skills?' or 'Tell me about the BERT project'"/>
+            <button id="ask">Ask</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="card small">
+          Tools used: FlexSearch (client search) — runs in browser, no server (fast & private). :contentReference[oaicite:6]{index=6}
+        </div>
+      </aside>
+    </div>
+
+    <footer>Built from a single HTML file • Host on GitHub Pages for free</footer>
+  </div>
+
+<script>
+/* ===========================
+   CV data: index the content below.
+   Edit these entries to exactly match your CV.
+   Keep each object {id, section, title, content}
+   =========================== */
+
+const docs = [
+  {id:1, section:'About', title:'Professional Summary', content:
+    `Strategy consultant in GBS with MBA (Strategy) and BTech (Mining). Experience designing operating models, building business cases, and leading AI-driven workforce segmentation, RAG chatbots, and anomaly detection projects. Transitioning to GenAI-focused roles.`},
+  {id:2, section:'Experience', title:'Accenture — GBS Strategy', content:
+    `Led organization design and operating model projects, created cost optimization business cases, and coordinated transition management for global clients.`},
+  {id:3, section:'Project', title:'BERT-based Email Classifier', content:
+    `Built a BERT hybrid model to classify support emails into 15+ categories. Trained on large internal dataset; reached 92% accuracy. Improved preprocessing from 4 days to 8 hours via compiled regex and vectorized ops.`},
+  {id:4, section:'Project', title:'RAG Legal Chatbot Prototype', content:
+    `Designed architecture and prototype for a legal compliance chatbot using retrieval-augmented generation. Included document ingestion, vector store design, and prompt templates.`},
+  {id:5, section:'Project', title:'Lending Optimization', content:
+    `AI-enabled lending optimization for a leading Indian bank focusing on risk models and process automation.`},
+  {id:6, section:'Skills', title:'Core Skills', content:
+    `GenAI, Retrieval Augmented Generation, BERT finetuning, PyTorch, LightGBM, NLP, Data Strategy, Organization Design, Product Roadmaps.`}
+];
+
+/* ===========================
+   Build FlexSearch index
+   =========================== */
+const index = new FlexSearch.Document({
+  document: {
+    id: "id",
+    index: ["title","content","section"],
+    store: ["id","title","section","content"]
+  },
+  tokenize: "forward",
+  cache: true,
+  threshold: 0,
+  depth: 2
+});
+
+docs.forEach(d => index.add(d));
+
+/* ===========================
+   Chat behavior
+   - Search the index
+   - If exact match / keywords, return synthesized answer + snippet
+   - Else: return top snippet + invite to contact
+   =========================== */
+
+const messagesEl = document.getElementById('messages');
+const qInput = document.getElementById('q');
+const askBtn = document.getElementById('ask');
+
+function appendMsg(text, from='bot'){
+  const el = document.createElement('div'); el.className='msg ' + (from==='user'?'user':'');
+  el.innerText = text;
+  messagesEl.appendChild(el);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function synthesizeAnswer(query, hits){
+  // Simple rules to produce a friendly reply
+  if(!hits || hits.length===0){
+    return `I couldn't find a direct match in the CV. Try asking about "projects", "skills", or "experience". You can also contact via the email on the page.`;
+  }
+  // take top hit
+  const h = hits[0].doc;
+  // craft a short answer using title + snippet
+  const snippet = h.content.length > 240 ? h.content.slice(0,240).trim() + '…' : h.content;
+  return `${h.title} (${h.section}): ${snippet}`;
+}
+
+function ask(query){
+  appendMsg(query,'user');
+  // quick keyword handling
+  const qLower = query.toLowerCase();
+  if(qLower.includes('skills') || qLower.includes('skillset') || qLower.includes('tech stack')){
+    const skillsDoc = docs.find(d=>d.section==='Skills');
+    appendMsg(`Core skills: ${skillsDoc.content}`);
+    return;
+  }
+  // search
+  const results = index.search(query, {limit: 5, enrich:true});
+  // results may be nested by field; flatten
+  let hits = [];
+  results.forEach(r => {
+    if(r.result) r.result.forEach(x=>hits.push(x));
+  });
+  const answer = synthesizeAnswer(query,hits);
+  appendMsg(answer,'bot');
+}
+
+// handle enter & button
+askBtn.onclick = ()=>{ const q = qInput.value.trim(); if(!q) return; ask(q); qInput.value=''; }
+qInput.addEventListener('keydown', e=>{ if(e.key==='Enter'){ askBtn.click(); } });
+
+/* Pre-fill sample welcome messages */
+appendMsg("Hi — ask me about my experience, skills, or specific projects. Try: 'Tell me about the BERT project' or 'What are my skills?'");
+</script>
+</body>
+</html>
